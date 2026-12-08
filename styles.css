@@ -86,6 +86,7 @@ pre.mini{background:#050a13;border:1px solid var(--line);border-radius:11px;padd
 .vectors{margin:.3rem 0 .8rem;padding-left:1.1rem;font-size:.82rem;color:var(--dim);line-height:1.6}
 .vectors code{color:var(--cyan)}
 footer{max-width:1560px;margin:0 auto;padding:.5rem 1rem 1.6rem;color:var(--dim);font-size:.8rem}
+footer a,.side-info a{color:var(--cyan)}
 @media (max-width:1180px){
   .layout{grid-template-columns:210px minmax(0,1fr)}
   .panel{grid-column:1/-1}

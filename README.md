@@ -22,6 +22,28 @@ QKD distributes keys; AES/ChaCha then encrypt the data with them.
 **Live on secure Nginx:** https://localhost:8444
 (HTTP http://localhost:8081 → 301 redirect, self-signed cert — accept the
 browser warning once for `localhost`.)
+**Public live demo (GitHub Pages):** https://hazem-soussi-ha.github.io/quantum-encryption-webgl/
+
+## Contact — for the right people, safely
+
+📬 **Professional email: hazem.soussi@gmail.com**
+
+Welcome: grant/funding discussions, research collaboration, commissioned
+QKD/PQC simulators and teaching/front-end work, and serious technical
+questions about this code. Please include who you are, what you propose,
+and links that can be verified independently.
+
+Boundaries that keep this channel safe for both sides:
+- **Never send secrets by email** — no seed phrases, private keys, passwords,
+  tokens, or identity documents. No legitimate grant, sponsor, or client
+  process asks for them; anyone who does is impersonating somebody.
+- Scam pattern to expect: "pay a small fee to unlock your grant/prize."
+  There is never a fee to *receive* funding. Verify senders on the official
+  domain (Gitcoin, Octant, ETHGlobal, GitHub) before replying to anything
+  about money.
+- This address is for professional contact only — no personal mail, no
+  phone/WhatsApp. Sharing knowledge publicly, reachability professionally,
+  and personal life privately is deliberate.
 
 ## Methods shown
 
@@ -39,6 +61,27 @@ The BB84 card runs Alice/Bob/Eve over 256 simulated photons: basis sifting,
 QBER estimation, abort decision, and privacy amplification (SHA3 of the
 sifted key). The distilled key then one-time-pad-encrypts your plaintext —
 quantum-distributed key, classical encryption of the message, end to end.
+
+## About the author — physics studies, demonstrated in code
+
+Competence here is meant to be *checked*, not claimed. Each physics/crypto
+concept below is implemented in `src/crypto.c`, exercised by native test
+vectors (`make test_crypto`), and visible live in the browser:
+
+| Competence (this period's studies) | Demonstrated by | Observable evidence |
+|---|---|---|
+| Photon polarization & conjugate bases (Z rectilinear / X diagonal) | `dc_bb84_qkd` — Alice/Bob basis & bit generation | WebGL polarization glyphs per photon |
+| Measurement disturbance (the physics behind QKD security) | Intercept-resend Eve resending her measured state | QBER 28.47% → abort, vs 0.00% clean |
+| Basis sifting & QBER statistics | Matching-basis selection, error-rate estimation | 144/256 sifted bits in the test-vector run |
+| Key distillation / privacy amplification | SHA3-256 over packed sifted bits (Alice & Bob) | Keys match clean, diverge under Eve |
+| Quantum threat models (Shor vs RSA/ECC, Grover vs symmetric) | ML-KEM card framing + AES-256/ChaCha 256-bit rationale | Separate "quantum" vs "post-quantum" cards |
+| Module-LWE lattice algebra (PQC) | `dc_lattice_toy` (t = A·s+e, decode threshold q/4) | Roundtrip verified, 8/8 seeds |
+| RLWE homomorphic evaluation | `dc_fhe_toy` — `Enc(a)+3·Enc(b)` evaluated before decrypting | 54/54 seed/value combinations |
+| Authenticated encryption construction | RFC 8439 AEAD (encrypt-then-MAC, tag verification) | Official test vector + tamper rejection |
+
+Formal credentials are available to serious collaborators on request
+(**hazem.soussi@gmail.com**); the public record of the work itself is this
+repository — clone it, run the tests, and try to break the physics.
 
 ## Rewards, decentralized income & ethics — feasibility
 
