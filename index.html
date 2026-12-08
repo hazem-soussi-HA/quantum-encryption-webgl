@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Quantum encryption visualized in WebGL: BB84 quantum key distribution (security from physics) plus post-quantum cryptography (algorithms that resist quantum computers), driven by a real C-to-WebAssembly core.">
+<title>Quantum Encryption — BB84 QKD × C/Wasm</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1020'/%3E%3Cpath d='M16 5l8 5v9c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V10z' fill='none' stroke='%236ee7ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='15' r='3' fill='%23ffd166'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="shield" aria-hidden="true">⚛</div>
+    <div>
+      <h1>Quantum Encryption <span>in Graphic</span></h1>
+      <p>Keys from <b>physics</b> (BB84 QKD) · algorithms that survive quantum computers (PQC) · rendered in WebGL · computed by real <b>C → WebAssembly</b></p>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="badge" id="wasmBadge">⬤ C/Wasm core: loading…</span>
+    <span class="badge">⚛ BB84 QKD · quantum</span>
+    <span class="badge">🤝❌ Don’t trust people — trust physics 🔬✅</span>
+    <span class="badge">WebGL · GLSL (C-like)</span>
+    <span class="badge secure">🔒 Nginx HTTPS :8444</span>
+  </div>
+</header>
+
+<main>
+  <section class="layout">
+    <!-- method selector -->
+    <nav class="methods" id="methodList" aria-label="Encryption methods"></nav>
+
+    <!-- WebGL stage -->
+    <section class="stage card">
+      <div class="stage-head">
+        <div>
+          <h2 id="stageTitle">—</h2>
+          <p id="stageSub">—</p>
+        </div>
+        <div class="huds">
+          <span class="hud" id="hudStd">—</span>
+          <span class="hud" id="hudAvalanche">avalanche —</span>
+        </div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="gl" aria-label="WebGL visualization of the selected encryption method"></canvas>
+        <div class="stage-tag" id="stageTag">live · driven by C/Wasm output bytes</div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="controls-row">
+        <button id="playBtn" type="button">⏸ Pause animation</button>
+        <label class="slider">Animation speed
+          <input id="speed" type="range" min="0" max="100" value="35">
+        </label>
+        <label class="slider">Rounds / scan
+          <input id="scan" type="range" min="0" max="100" value="50">
+        </label>
+      </div>
+    </section>
+
+    <!-- run panel -->
+    <aside class="panel card">
+      <h3>Run it — in the C core</h3>
+      <label>Plaintext / message
+        <textarea id="plain" rows="3">Attack at dawn — deep encryption, 2026!</textarea>
+      </label>
+      <label>Key seed (any text; hashed by C SHA3-256 — seeds the simulated photons / key)
+        <input id="seed" type="text" value="quantum-bb84-demo-seed">
+      </label>
+      <button id="runBtn" class="primary" type="button">⚛ Run with C/Wasm</button>
+      <button id="flipBtn" type="button">⚡ Avalanche test (flip 1 bit)</button>
+      <div class="outbox">
+        <div class="out-label" id="outLabel">OUTPUT</div>
+        <pre id="output">Run the C core to produce output…</pre>
+      </div>
+      <div class="facts" id="facts"></div>
+      <p class="note" id="runNote"></p>
+    </aside>
+  </section>
+
+  <section class="below">
+    <div class="card source-card">
+      <div class="card-head">
+        <h3>📄 src/crypto.c — the exact C running in your browser (compiled to crypto.wasm)</h3>
+        <span class="chip" id="srcMeta">—</span>
+      </div>
+      <div class="fn-index" id="fnIndex"></div>
+      <pre class="source" id="csrc" tabindex="0">loading C source…</pre>
+    </div>
+
+    <div class="card side-info">
+      <h3>How to build &amp; serve</h3>
+      <pre class="mini"># native test vectors (gcc/clang)
+make test_crypto &amp;&amp; ./test_crypto
+
+# C -> WebAssembly (no Emscripten needed)
+make crypto.wasm
+# = clang --target=wasm32 -O2 -nostdlib
+#   -Wl,--export=dc_aead_seal -Wl,--export=dc_sha3_256
+#   -Wl,--export=dc_aes256_encrypt_block -Wl,--export=dc_lattice_toy
+#   -Wl,--export=dc_fhe_toy -Wl,--export=dc_ratchet_step -Wl,--export=dc_bb84_qkd …</pre>
+      <h3>Verified test vectors (native)</h3>
+      <ul class="vectors">
+        <li>✅ SHA3-256("abc") — FIPS 202</li>
+        <li>✅ ChaCha20 / HChaCha20 — RFC 8439 + XChaCha draft</li>
+        <li>✅ Poly1305 + ChaCha20-Poly1305 AEAD tag — RFC 8439</li>
+        <li>✅ AES-256 block — FIPS 197 (<code>8ea2b7ca…496089</code>)</li>
+        <li>✅ Lattice-KEM toy roundtrip · FHE toy <code>Enc(a)+3·Enc(b)</code></li>
+        <li>✅ BB84 QKD sim — clean QBER 0% (accept) · Eve ~25% QBER (abort)</li>
+      </ul>
+      <h3>Quantum vs post-quantum — don’t mix them up</h3>
+      <p class="note"><b>Quantum encryption (QKD, BB84):</b> the key’s secrecy comes from
+      physics — no-cloning and measurement disturbance. Eavesdropping is detectable
+      (QBER). This browser <b>simulates</b> those quantum statistics in C; there are no
+      real photons here. <b>Post-quantum crypto (ML-KEM etc.):</b> ordinary classical
+      algorithms, on ordinary computers, whose math a quantum computer is not known
+      to break (Shor breaks RSA/ECC; Grover weakens AES/ChaCha, so 256-bit keys stay
+      comfortable). QKD distributes keys; AES/ChaCha then encrypt the data.</p>
+      <h3>Honesty label</h3>
+      <p class="note">AEAD, ChaCha, SHA3 and AES-256 above are <b>real, vector-verified implementations</b>.
+      BB84 is a faithful classical simulation of the protocol (not a quantum device).
+      ML-KEM and FHE run at tiny toy parameters (n=32 / n=16) with the correct
+      algebra and flow — they demonstrate the method, they are <b>not</b>
+      production or interoperable ML-KEM/BFV. ML-DSA/SLH-DSA and the ratchet
+      are schematic flows built on the real Keccak/ChaCha primitives.
+      For production use a vetted library (e.g. liboqs, libsodium).</p>
+      <h3 id="funding">💰 Rewards, decentralized income &amp; ethics</h3>
+      <p class="note"><b>Feasible:</b> as open-source education funded by public-goods
+      grants (Gitcoin-style quadratic funding), hackathons, and paid B2B work
+      (custom QKD/PQC simulators, training) that funds the free demo.
+      <b>Not feasible/ethical:</b> selling this simulation as a quantum-encryption
+      product, or a token promising returns from a teaching toy — that would be
+      misrepresentation. Rules: truth in labeling (“simulated QKD”), open source,
+      local-only/no tracking, any future treasury in a public multisig.
+      Full analysis: <code>README.md → Rewards, decentralized income &amp; ethics</code>.<br>
+      <b>How income arrives:</b> grants pay on-chain to a public Safe multisig payout
+      address (per the round’s grant agreement); hackathon prizes go to the wallet in
+      the rules (team splits agreed in writing first); clients pay bank/Wise or
+      stablecoins <b>by milestone</b> under a signed services agreement (scope, IP,
+      liability cap) — never final files before final payment. Keep a public ledger.<br>
+      <b>Just sharing?</b> Sharing pays $0 by itself — it brings visitors who then
+      <b>donate</b> (crypto → project Safe multisig), <b>sponsor monthly</b>
+      (GitHub Sponsors → bank), or <b>vote you into a Gitcoin/Octant round</b>
+      (matching pool → Safe after the round). Needs a public URL first —
+      <code>localhost</code> only works on your own machine.</p>
+      <h3>Serving</h3>
+      <p class="note">Served by Nginx as a dedicated HTTPS vhost on
+      <code>https://localhost:8444</code> (HTTP :8081 redirects to HTTPS),
+      self-signed cert, HSTS-ready security headers, <code>application/wasm</code>
+      MIME type, and a CSP that allows the Wasm core via <code>'wasm-unsafe-eval'</code>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Quantum Encryption in Graphic — BB84 QKD keys from physics, post-quantum algorithms from math, WebGL shaders fed byte-for-byte by the C/Wasm core above. Change the seed and watch the photons change.</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

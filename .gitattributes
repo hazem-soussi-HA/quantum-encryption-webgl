@@ -1,0 +1,4 @@
+# never let git rewrite line endings inside the compiled core
+crypto.wasm binary
+*.wasm binary
+* text=auto eol=lf
