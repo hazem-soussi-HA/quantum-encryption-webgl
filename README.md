@@ -83,6 +83,29 @@ Formal credentials are available to serious collaborators on request
 (**hazem.soussi@gmail.com**); the public record of the work itself is this
 repository — clone it, run the tests, and try to break the physics.
 
+## Contribution & precious resources
+
+This repository is the public showcase of its author's quantum-physics studies
+this period — every claim above is checkable by running the tests.
+
+**Contribution trail:** (1) BB84 QKD simulated in real C→Wasm
+(`dc_bb84_qkd`: bases, sifting, QBER abort >11%, privacy amplification);
+(2) polarization/QBER made visible in WebGL, fed byte-for-byte by the C core;
+(3) verified ChaCha20-Poly1305/SHA3-256/AES-256 cores and ML-KEM/FHE lattice
+algebra at toy parameters with correct flow; (4) MIT-licensed open record with
+test vectors and security notes.
+
+**Precious resources** (also rendered on the live page, `#resources`):
+Bennett & Brassard 1984 (BB84) · Ekert 1991 (*PRL* 67, 661) ·
+Gisin et al. 2002 (*Rev. Mod. Phys.* 74, 145) · Scarani et al. 2009
+(*Rev. Mod. Phys.* 81, 1301) · Lo–Ma–Chen 2005 decoy states (*PRL* 94, 230504) ·
+Nielsen & Chuang, *Quantum Computation and Quantum Information* ·
+Watrous, *The Theory of Quantum Information* · NIST FIPS 203/204/205 (2024).
+
+**Interesting data:** BB84 (1984) · ~50% sifting yield · 25% theoretical QBER
+from intercept-resend Eve · ~11% QBER abort threshold · CHSH Tsirelson bound
+2√2 ≈ 2.828 vs classical ≤2 · FIPS 203/204/205 published 2024.
+
 ## Rewards, decentralized income & ethics — feasibility
 
 **Verdict:** feasible as a *public-good / education + services* project;

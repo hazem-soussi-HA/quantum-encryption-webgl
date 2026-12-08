@@ -153,6 +153,62 @@ make crypto.wasm
       MIME type, and a CSP that allows the Wasm core via <code>'wasm-unsafe-eval'</code>.</p>
     </div>
   </section>
+
+  <section class="showcase" id="resources">
+    <div class="card info-card">
+      <h3>⚛️ My contribution to the quantum-physics field</h3>
+      <p class="note">This period’s quantum-physics studies, as verifiable artifacts — clone the repo,
+      run <code>make test_crypto</code>, and check every claim below.</p>
+      <ol class="res">
+        <li><b>BB84 QKD in real C → WebAssembly</b> (<code>src/crypto.c · dc_bb84_qkd</code>):
+        photon bases, sifting, QBER estimation, &gt;11% abort, privacy amplification —
+        clean channel 0% errors vs intercept-resend Eve ~25% in the browser.</li>
+        <li><b>Polarization made visible:</b> a WebGL shader per method fed byte-for-byte by the
+        C core — Z/X photon glyphs turn red exactly where Eve flips a sifted bit.</li>
+        <li><b>Quantum-threat cryptography, honestly separated:</b> real verified ChaCha20-Poly1305,
+        SHA3-256 and AES-256 cores; ML-KEM/FHE lattice &amp; RLWE algebra at toy parameters
+        with correct flow — QKD (physics) vs PQC (math) never blurred.</li>
+        <li><b>Open public record:</b> MIT-licensed source, native test vectors
+        (<code>RESULT: ALL PASS</code>), <code>SECURITY.md</code>, live demo — built to be
+        reused by students, labs and good-intention collaborators.</li>
+      </ol>
+      <p class="note">📬 <a href="mailto:hazem.soussi@gmail.com">hazem.soussi@gmail.com</a> —
+      research collaboration, grants, commissioned simulators.</p>
+    </div>
+
+    <div class="card info-card">
+      <h3>📚 Precious resources — start from the primary sources</h3>
+      <ul class="res">
+        <li><b>Bennett &amp; Brassard (1984)</b> — the BB84 protocol itself,
+        <i>Quantum cryptography: public key distribution and coin tossing</i>.</li>
+        <li><b>Ekert (1991)</b> — <a href="https://doi.org/10.1103/PhysRevLett.67.661" target="_blank" rel="noopener">Quantum cryptography based on Bell theorems</a>, <i>Phys. Rev. Lett.</i> 67, 661.</li>
+        <li><b>Gisin et al. (2002)</b> — <a href="https://doi.org/10.1103/RevModPhys.74.145" target="_blank" rel="noopener">Quantum cryptography</a>, <i>Rev. Mod. Phys.</i> 74, 145 (the classic review).</li>
+        <li><b>Scarani et al. (2009)</b> — <a href="https://doi.org/10.1103/RevModPhys.81.1301" target="_blank" rel="noopener">The security of practical quantum key distribution</a>, <i>Rev. Mod. Phys.</i> 81, 1301.</li>
+        <li><b>Lo, Ma &amp; Chen (2005)</b> — <a href="https://doi.org/10.1103/PhysRevLett.94.230504" target="_blank" rel="noopener">Decoy State Quantum Key Distribution</a>, <i>Phys. Rev. Lett.</i> 94, 230504.</li>
+        <li><b>Nielsen &amp; Chuang</b> — <i>Quantum Computation and Quantum Information</i> (the standard textbook);
+        <b>Watrous</b> — <i>The Theory of Quantum Information</i> (Cambridge UP).</li>
+        <li><b>NIST PQC standards (2024):</b>
+        <a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">FIPS 203 ML-KEM</a> ·
+        <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener">204 ML-DSA</a> ·
+        <a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener">205 SLH-DSA</a>.</li>
+      </ul>
+    </div>
+
+    <div class="card info-card">
+      <h3>🔢 Interesting data — the numbers that carry the field</h3>
+      <div class="stat-grid">
+        <div class="stat"><b>1984</b><span>BB84 proposed — Bennett &amp; Brassard</span></div>
+        <div class="stat"><b>~50%</b><span>sifting yield: bases match half the time (256 photons → ~128 key bits)</span></div>
+        <div class="stat"><b>25%</b><span>QBER an intercept-resend Eve causes — theory; watch her appear in red above</span></div>
+        <div class="stat"><b>11%</b><span>QBER abort threshold (one-way BB84, Shor–Preskill bound)</span></div>
+        <div class="stat"><b>2√2 ≈ 2.828</b><span>Tsirelson bound on CHSH — quantum correlations beat the classical ≤ 2 (Ekert’s E91)</span></div>
+        <div class="stat"><b>2024</b><span>FIPS 203 · 204 · 205 — NIST post-quantum standards published</span></div>
+      </div>
+      <p class="note">Theoretical field values. This browser sim’s numbers vary by seed
+      (native test-vector seed: clean 0 errors, Eve 28.47% on 144 sifted bits) —
+      the physics pattern is identical.</p>
+    </div>
+  </section>
 </main>
 
 <footer>

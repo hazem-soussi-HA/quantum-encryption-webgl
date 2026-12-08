@@ -68,6 +68,17 @@ textarea:focus,input[type=text]:focus{outline:1px solid var(--cyan)}
 .note{font-size:.78rem;color:var(--dim);line-height:1.55;margin:.2rem 0}
 .note code,.side-info code{color:var(--gold);font-family:var(--mono);font-size:.92em}
 .below{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1rem;margin-top:1rem;align-items:start}
+.showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1rem;align-items:start}
+.info-card{padding:1rem}
+.info-card h3{margin:.1rem 0 .6rem;font-size:.95rem}
+.res{list-style:none;padding:0;margin:.4rem 0}
+.res li{margin:.55rem 0;font-size:.82rem;color:var(--dim);line-height:1.5}
+.res b{color:var(--ink)} .res a{color:var(--cyan)}
+ol.res{list-style:decimal;padding-left:1.2rem}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.6rem 0}
+.stat{background:#050a15;border:1px solid var(--line);border-radius:11px;padding:.65rem .7rem;display:flex;flex-direction:column;gap:.25rem}
+.stat b{font-family:var(--mono);font-size:1.05rem;color:var(--cyan)}
+.stat span{font-size:.72rem;color:var(--dim);line-height:1.45}
 .source-card,.side-info{padding:1rem}
 .card-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
 .card-head h3,.side-info h3{margin:.2rem 0 .6rem;font-size:.95rem}
@@ -91,6 +102,7 @@ footer a,.side-info a{color:var(--cyan)}
   .layout{grid-template-columns:210px minmax(0,1fr)}
   .panel{grid-column:1/-1}
   .below{grid-template-columns:1fr}
+  .showcase{grid-template-columns:1fr}
 }
 @media (max-width:720px){
   .layout{grid-template-columns:1fr}
